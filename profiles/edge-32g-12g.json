@@ -1,0 +1,39 @@
+{
+  "id": "edge-32g-12g",
+  "label": "ROG Edge 32 GB + 12 GB",
+  "description": "Entry ASUS ROG profile. Prefer Qwen 3.6 35B-A3B, then Qwen 3.8 27B, which are the fit-first approved models on this tier. Qwen 4 35B-A3B is supported as a choice but is flagged for memory pressure: its Q4 weights and vision component do not leave room to promise 128K context.",
+  "hardware": {
+    "minRamGB": 32,
+    "minVramGB": 12
+  },
+  "modelPreferences": [
+    "qwen3\\.6.*35b.*a3b",
+    "qwen3\\.8.*27b",
+    "qwen4.*35b.*a3b"
+  ],
+  "avoidByDefault": [
+    "qwen4.*35b.*a3b"
+  ],
+  "compactRatio": 0.78125,
+  "startContext": 32768,
+  "maxContextToVerify": 131072,
+  "maxOutputTokens": 8192,
+  "parallelToolCalls": false,
+  "thinking": "off",
+  "sampling": {
+    "nonThinking": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1
+    },
+    "thinking": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1
+    }
+  }
+}

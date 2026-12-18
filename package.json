@@ -1,0 +1,31 @@
+{
+  "name": "asus-rog-motionpad-agent",
+  "version": "0.4.0",
+  "private": true,
+  "description": "ASUS ROG MotionPad Game Studio agent preset for local Armor EdgeAI models and coding-agent hosts",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "rog-mp": "bin/rog-mp.mjs"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "pack:check": "npm pack --dry-run"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "core/",
+    "profiles/",
+    "adapters/",
+    "evals/",
+    "docs/",
+    "README.md",
+    "LICENSE.md",
+    "UPSTREAM.json",
+    "Asus-Armor-Game-design.html"
+  ],
+  "license": "SEE LICENSE IN LICENSE.md"
+}

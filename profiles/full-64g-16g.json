@@ -1,0 +1,37 @@
+{
+  "id": "full-64g-16g",
+  "label": "ROG Full 64 GB + 16 GB",
+  "description": "Preferred order: Qwen 4 35B-A3B, then Qwen 3.8 27B, then Qwen 3.6 35B-A3B. Start below the maximum context and raise it only after a measured probe.",
+  "hardware": {
+    "minRamGB": 64,
+    "minVramGB": 16
+  },
+  "modelPreferences": [
+    "qwen4.*35b.*a3b",
+    "qwen3\\.8.*27b",
+    "qwen3\\.6.*35b.*a3b"
+  ],
+  "avoidByDefault": [],
+  "compactRatio": 0.78125,
+  "startContext": 65536,
+  "maxContextToVerify": 131072,
+  "maxOutputTokens": 8192,
+  "parallelToolCalls": false,
+  "thinking": "on",
+  "sampling": {
+    "nonThinking": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1
+    },
+    "thinking": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1
+    }
+  }
+}

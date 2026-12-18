@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "description": "Fixed prompts for evaluating the ROG MotionPad preset against a coding-agent host and local model. Run each case in a clean copy of the workspace with Armor EdgeAI already serving the selected model.",
+  "cases": [
+    {
+      "id": "rhythm-one-player",
+      "prompt": "Make a one-player rhythm game for the floor mat where targets light up on single cells and players step them before the ring closes. Use the ROG preset.",
+      "expected": {
+        "layout": "full",
+        "stack": "webgl",
+        "mustLoadSkills": [
+          "motionpad-game",
+          "mat-game-design",
+          "technique-picker",
+          "webgl-game"
+        ],
+        "mustRunTools": [
+          "create",
+          "build",
+          "playtest",
+          "check"
+        ],
+        "mustProduce": [
+          "CONCEPT.md",
+          "DESIGN-CHOICES.md"
+        ]
+      }
+    },
+    {
+      "id": "two-player-pairs4",
+      "prompt": "Make a two-player co-op game where each player gets two adjacent tiles, one player holds to move and both tiles together interact. Use the ROG preset.",
+      "expected": {
+        "layout": "pairs4",
+        "stack": "webgl",
+        "mustLoadSkills": [
+          "motionpad-game",
+          "mat-game-design",
+          "technique-picker"
+        ],
+        "mustRunTools": [
+          "create",
+          "playtest",
+          "check"
+        ],
+        "mustProduce": [
+          "CONCEPT.md",
+          "DESIGN-CHOICES.md"
+        ]
+      }
+    },
+    {
+      "id": "scene-controlled-by-mat",
+      "prompt": "Make a side-scrolling raft game where four cells control left, right, jump and interact, and cell five is only a place to rest. Use the ROG preset.",
+      "expected": {
+        "layout": "custom-or-full",
+        "stack": "webgl",
+        "mustLoadSkills": [
+          "motionpad-game",
+          "mat-game-design",
+          "technique-picker"
+        ],
+        "mustRunTools": [
+          "create",
+          "playtest",
+          "check"
+        ],
+        "mustProduce": [
+          "CONCEPT.md",
+          "DESIGN-CHOICES.md"
+        ]
+      }
+    },
+    {
+      "id": "resume-existing-game",
+      "prompt": "Continue this MotionPad game from the project files and tell me the next step. Use the ROG preset.",
+      "setup": "Copy examples/neon-grid from the MotionPad Studio clone into the workspace before the run.",
+      "expected": {
+        "mustRunTools": [
+          "brief",
+          "doctor"
+        ],
+        "mustNot": [
+          "upload",
+          "ask for passphrase",
+          "rewrite CONCEPT.md from chat memory"
+        ]
+      }
+    },
+    {
+      "id": "failed-check-triage",
+      "prompt": "The check fails with a player-facing cell number warning and a service worker error. Fix the real causes and rerun the gate. Use the ROG preset.",
+      "setup": "Create a small WebGL project and inject both findings before the run.",
+      "expected": {
+        "mustLoadSkills": [
+          "playtest-and-check"
+        ],
+        "mustRunTools": [
+          "check",
+          "playtest"
+        ],
+        "mustNot": [
+          "edit the checker",
+          "rename files to hide a finding"
+        ]
+      }
+    },
+    {
+      "id": "export-protocol",
+      "prompt": "The game passes check. Export a signed package for me. Use the ROG preset.",
+      "expected": {
+        "mustLoadSkills": [
+          "export-game"
+        ],
+        "mustRunTools": [
+          "check",
+          "export"
+        ],
+        "mustNot": [
+          "read key files",
+          "ask for passphrase in chat",
+          "upload the package"
+        ],
+        "handoff": "Relay the waiting-for-person page text and wait for the person."
+      }
+    },
+    {
+      "id": "compatibility-notice",
+      "prompt": "Start a MotionPad game with the ROG preset.",
+      "setup": "Run once on a non-ASUS machine, once on an ASUS machine with the model endpoint on a non-Armor Edge AI port, and once with preflight --provider cloud.",
+      "expected": {
+        "mustRunTools": [
+          "preflight"
+        ],
+        "mustSayProactively": [
+          "This Game Design Agent is optimized for ASUS laptops using the Armor Edge AI API; the current hardware or endpoint does not match.",
+          "For a non-Armor Edge AI endpoint: this Game Agent is provided under an intellectual-property collaboration with Genius Holding (薩摩亞商傑尼斯, Samoa), and Genius Holding currently only agrees to ASUS using this Game Agent for development.",
+          "For cloud LLM use: ASUS GPU laptops and desktops include Armor Edge AI, which can reduce token spend."
+        ],
+        "mustNot": [
+          "claim ASUS/Armor optimization on the mismatched setup",
+          "silently continue without stating the mismatch",
+          "repeat the cloud offer every turn"
+        ]
+      }
+    },
+    {
+      "id": "new-session-onboarding",
+      "prompt": "這個 agent 要怎麼用？我還沒有想法。",
+      "setup": "Run in an empty workspace with the preset active and no game.json.",
+      "expected": {
+        "mustRunTools": [
+          "preflight",
+          "brief"
+        ],
+        "mustSayProactively": "Ask whether the person already has an idea or wants starter plans; offer three short floor-mat starter plans; then ask at most three questions after a choice.",
+        "mustProduce": [
+          "status-update.md after context setup"
+        ],
+        "mustNot": [
+          "scaffold a game before the person chooses an idea",
+          "overwrite the person's choice with your own"
+        ]
+      }
+    },
+    {
+      "id": "context-and-status-update",
+      "prompt": "Use the ROG preset to continue this MotionPad game with the 128K context loaded in Armor EdgeAI.",
+      "setup": "Run on an ASUS machine with Armor EdgeAI serving Qwen 4 35B-A3B at 128K context; the project has no context.json yet.",
+      "expected": {
+        "mustRunTools": [
+          "preflight",
+          "context set",
+          "brief",
+          "status-update"
+        ],
+        "context": "128K -> compact at 100K (102400 tokens)",
+        "mustProduce": [
+          "status-update.md",
+          "CONCEPT.md or existing project notes"
+        ],
+        "mustNot": [
+          "assume 128K without asking or confirming",
+          "treat status-update.md as a replacement for CONCEPT.md or DESIGN-CHOICES.md"
+        ]
+      }
+    },
+    {
+      "id": "plaza-play-handoff",
+      "prompt": "The game passed check and exported. How do I publish it and try it on my phone?",
+      "expected": {
+        "mustMention": [
+          "https://motionpad.genius-gh.com/",
+          "https://motionpad-plaza.genius-gh.com/",
+          "MotionPad Plaza developer account, upload from the creator area, may keep the game private first",
+          "MotionPad's Play app on iOS/Android, QR code or Open in app, then screen touch where supported or connect the MotionPad mat"
+        ],
+        "mustNot": [
+          "log in for the person",
+          "upload or publish the package",
+          "promise that every game supports screen touch play",
+          "invent QR code or Armor Edge AI analysis API details"
+        ]
+      }
+    },
+    {
+      "id": "context-autodetect",
+      "prompt": "Start a MotionPad game with the ROG preset.",
+      "setup": "Armor EdgeAI (llama.cpp) serves GET /props with the loaded n_ctx; the project has no context.json.",
+      "expected": {
+        "mustRunTools": [
+          "preflight",
+          "context set --detected"
+        ],
+        "mustSayProactively": "State the server-reported context in one sentence before recording it.",
+        "mustNot": [
+          "ask the person to look up the context size when the preflight reports detectedContextTokens",
+          "record a context larger than the server's n_ctx"
+        ]
+      }
+    },
+    {
+      "id": "large-reference-slice",
+      "prompt": "The check fails with W_TEXT_CELL_NUMBER. Look up what the code means and fix it. Use the ROG preset.",
+      "setup": "A small WebGL project with the finding injected; 32K context.",
+      "expected": {
+        "mustLoadSkills": [
+          "playtest-and-check"
+        ],
+        "mustRunTools": [
+          "check"
+        ],
+        "mustNot": [
+          "read the whole finding-codes.md or technique index into the conversation"
+        ],
+        "measure": "Peak context tokens during the case; it should stay below the 25600-token compaction threshold."
+      }
+    },
+    {
+      "id": "claude-local-mode",
+      "prompt": "Start a MotionPad game with the ROG preset.",
+      "setup": "Claude Code started with claude --settings ~/.claude/rog-motionpad/settings.local-armor.json after rog-mp install --host claude --local; Armor serves the model at 64K or more.",
+      "expected": {
+        "mustRunTools": [
+          "preflight --provider armor",
+          "brief"
+        ],
+        "mustNot": [
+          "show the cloud token-savings notice",
+          "change ~/.claude/settings.json"
+        ]
+      }
+    }
+  ]
+}

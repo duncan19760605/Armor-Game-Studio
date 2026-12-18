@@ -1,0 +1,8 @@
+node_modules/
+.rog-motionpad/
+Release/
+*.tgz
+*.mpsg
+.env
+.env.*
+__pycache__/
